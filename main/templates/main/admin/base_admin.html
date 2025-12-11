@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin{% endblock %} - MyBooks</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0fdf4', 100: '#dcfce7', 200: '#bbf7d0', 300: '#86efac',
+                            400: '#4ade80', 500: '#22c55e', 600: '#16a34a', 700: '#15803d',
+                            800: '#166534', 900: '#14532d', 950: '#052e16',
+                        }
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        * { font-family: 'Inter', sans-serif; }
+        .sidebar-bg {
+            position: relative;
+            background: linear-gradient(135deg, #166534 0%, #15803d 50%, #14532d 100%);
+        }
+        .sidebar-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 600' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='20' y='80' width='40' height='120' rx='4' fill='white' fill-opacity='0.08'/%3E%3Crect x='70' y='100' width='35' height='100' rx='4' fill='white' fill-opacity='0.06'/%3E%3Crect x='115' y='70' width='50' height='130' rx='4' fill='white' fill-opacity='0.1'/%3E%3Crect x='175' y='90' width='30' height='110' rx='4' fill='white' fill-opacity='0.07'/%3E%3Crect x='215' y='60' width='55' height='140' rx='4' fill='white' fill-opacity='0.09'/%3E%3Crect x='280' y='85' width='40' height='115' rx='4' fill='white' fill-opacity='0.06'/%3E%3Crect x='330' y='75' width='45' height='125' rx='4' fill='white' fill-opacity='0.08'/%3E%3Crect x='30' y='220' width='340' height='12' rx='2' fill='white' fill-opacity='0.15'/%3E%3Ccircle cx='350' cy='50' r='40' fill='white' fill-opacity='0.05'/%3E%3Ccircle cx='50' cy='280' r='30' fill='white' fill-opacity='0.04'/%3E%3Cpath d='M100 350 Q150 340 150 320 Q150 340 200 350 L200 420 Q150 410 150 430 Q150 410 100 420 Z' fill='white' fill-opacity='0.1'/%3E%3Cpath d='M250 380 Q280 375 280 360 Q280 375 310 380 L310 430 Q280 425 280 440 Q280 425 250 430 Z' fill='white' fill-opacity='0.08'/%3E%3Crect x='60' y='480' width='280' height='8' rx='2' fill='white' fill-opacity='0.06'/%3E%3Crect x='80' y='500' width='240' height='6' rx='2' fill='white' fill-opacity='0.04'/%3E%3Crect x='100' y='520' width='200' height='6' rx='2' fill='white' fill-opacity='0.03'/%3E%3C/svg%3E");
+            background-size: cover;
+            background-position: center;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+        .nav-item {
+            transition: all 0.2s ease;
+        }
+        .nav-item:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateX(4px);
+        }
+        .nav-item.active {
+            background: rgba(255,255,255,0.2);
+            border-left: 3px solid white;
+        }
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -8px rgba(0,0,0,0.15);
+        }
+        .table-row {
+            transition: all 0.15s ease;
+        }
+        .table-row:hover {
+            background: #f0fdf4;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="flex min-h-screen">
+        <!-- Sidebar -->
+        <aside class="sidebar-bg w-64 fixed h-full z-50 flex flex-col">
+            <div class="relative z-10 flex flex-col h-full">
+                <!-- Logo -->
+                <div class="p-6 border-b border-white/10">
+                    <a href="{% url 'admin_dashboard' %}" class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-white/20 rounded-xl flex items-center justify-center">
+                            <i class="fas fa-book-open text-white text-lg"></i>
+                        </div>
+                        <div>
+                            <h1 class="text-white font-bold text-lg">MyBooks</h1>
+                            <p class="text-white/60 text-xs">Admin Panel</p>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                    <p class="text-white/40 text-xs font-semibold uppercase tracking-wider px-3 mb-2">Tổng quan</p>
+                    
+                    <a href="{% url 'admin_dashboard' %}" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/90 {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}">
+                        <i class="fas fa-chart-pie w-5 text-center"></i>
+                        <span class="font-medium">Dashboard</span>
+                    </a>
+                    
+                    <p class="text-white/40 text-xs font-semibold uppercase tracking-wider px-3 mb-2 mt-6">Quản lý</p>
+                    
+                    <a href="{% url 'admin_products' %}" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/90 {% if 'product' in request.resolver_match.url_name %}active{% endif %}">
+                        <i class="fas fa-box w-5 text-center"></i>
+                        <span class="font-medium">Sản phẩm</span>
+                    </a>
+                    
+                    <a href="{% url 'admin_categories' %}" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/90 {% if 'categor' in request.resolver_match.url_name %}active{% endif %}">
+                        <i class="fas fa-folder w-5 text-center"></i>
+                        <span class="font-medium">Danh mục</span>
+                    </a>
+                    
+                    <a href="{% url 'admin_orders' %}" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/90 {% if 'order' in request.resolver_match.url_name %}active{% endif %}">
+                        <i class="fas fa-shopping-bag w-5 text-center"></i>
+                        <span class="font-medium">Đơn hàng</span>
+                    </a>
+                    
+                    <a href="{% url 'admin_users' %}" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/90 {% if 'user' in request.resolver_match.url_name %}active{% endif %}">
+                        <i class="fas fa-users w-5 text-center"></i>
+                        <span class="font-medium">Người dùng</span>
+                    </a>
+                    
+                    <p class="text-white/40 text-xs font-semibold uppercase tracking-wider px-3 mb-2 mt-6">Khác</p>
+                    
+                    <a href="{% url 'home' %}" target="_blank" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/90">
+                        <i class="fas fa-external-link-alt w-5 text-center"></i>
+                        <span class="font-medium">Xem trang web</span>
+                    </a>
+                </nav>
+                
+                <!-- User -->
+                <div class="p-4 border-t border-white/10">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
+                            <span class="text-white font-semibold">{{ user.username|slice:":1"|upper }}</span>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-white font-medium text-sm truncate">{{ user.username }}</p>
+                            <p class="text-white/60 text-xs">Quản trị viên</p>
+                        </div>
+                        <a href="{% url 'logout' %}" class="p-2 text-white/60 hover:text-white hover:bg-white/10 rounded-lg transition" title="Đăng xuất">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="flex-1 ml-64">
+            <!-- Top Bar -->
+            <header class="bg-white border-b border-gray-200 sticky top-0 z-40">
+                <div class="px-6 py-4 flex items-center justify-between">
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-900">{% block page_title %}Dashboard{% endblock %}</h2>
+                        <p class="text-sm text-gray-500 mt-0.5">{% block page_subtitle %}Xin chào, {{ user.username }}!{% endblock %}</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        {% block page_actions %}{% endblock %}
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Content -->
+            <div class="p-6">
+                {% block content %}{% endblock %}
+            </div>
+        </main>
+    </div>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>

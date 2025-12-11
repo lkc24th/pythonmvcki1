@@ -1,0 +1,50 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Đặt hàng thành công - MyBooks{% endblock %}
+
+{% block content %}
+<div class="bg-gray-50 min-h-[60vh] flex items-center justify-center py-12">
+  <div class="max-w-md mx-auto px-4 text-center">
+    <div class="bg-white rounded-xl border border-gray-200 p-8 fade-in">
+      <!-- Success Icon -->
+      <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+        <i class="fas fa-check text-4xl text-green-600"></i>
+      </div>
+      
+      <h1 class="text-2xl font-bold text-gray-900 mb-2">Đặt hàng thành công!</h1>
+      <p class="text-gray-600 mb-6">Cảm ơn <strong>{{ full_name }}</strong> đã đặt hàng tại MyBooks.</p>
+      
+      <!-- Order Code -->
+      <div class="bg-gray-50 rounded-lg p-4 mb-6">
+        <p class="text-sm text-gray-500 mb-1">Mã đơn hàng của bạn</p>
+        <p class="text-xl font-bold text-primary-600">{{ order_code }}</p>
+      </div>
+      
+      <!-- Info -->
+      <div class="text-left bg-blue-50 rounded-lg p-4 mb-6 text-sm">
+        <div class="flex items-start gap-3">
+          <i class="fas fa-info-circle text-blue-500 mt-0.5"></i>
+          <div class="text-blue-700">
+            <p class="font-medium mb-1">Thông tin đơn hàng:</p>
+            <ul class="space-y-1 text-blue-600">
+              <li>• Chúng tôi sẽ liên hệ xác nhận đơn hàng trong 24h.</li>
+              <li>• Thời gian giao hàng dự kiến: 2-5 ngày.</li>
+              <li>• Hotline hỗ trợ: 0123 456 789</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Actions -->
+      <div class="flex flex-col sm:flex-row gap-3">
+        <a href="{% url 'home' %}" class="flex-1 py-2.5 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg text-center transition">
+          <i class="fas fa-home mr-2"></i>Về trang chủ
+        </a>
+        <a href="{% url 'categories' %}" class="flex-1 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-lg text-center transition">
+          <i class="fas fa-shopping-bag mr-2"></i>Tiếp tục mua
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

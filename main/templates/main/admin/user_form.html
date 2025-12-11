@@ -1,0 +1,76 @@
+{% extends 'main/admin/base_admin.html' %}
+
+{% block title %}{% if action == 'add' %}Thêm người dùng{% else %}Sửa người dùng{% endif %}{% endblock %}
+{% block page_title %}{% if action == 'add' %}Thêm người dùng mới{% else %}Sửa người dùng{% endif %}{% endblock %}
+{% block page_subtitle %}{% if action == 'add' %}Điền thông tin để thêm người dùng{% else %}Cập nhật thông tin người dùng{% endif %}{% endblock %}
+
+{% block page_actions %}
+<a href="{% url 'admin_users' %}" class="inline-flex items-center gap-2 px-4 py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-700 font-medium rounded-xl transition">
+    <i class="fas fa-arrow-left"></i> Quay lại
+</a>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-xl">
+    <form method="POST" class="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+        {% csrf_token %}
+        
+        <div class="p-6 space-y-6">
+            {% if error %}
+            <div class="bg-red-50 border border-red-200 text-red-600 px-4 py-3 rounded-xl text-sm">
+                <i class="fas fa-exclamation-circle mr-2"></i>{{ error }}
+            </div>
+            {% endif %}
+            
+            <!-- Email -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Email <span class="text-red-500">*</span></label>
+                <input type="email" name="email" value="{% if edit_user %}{{ edit_user.email }}{% elif form_email %}{{ form_email }}{% endif %}" required
+                    class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
+                    placeholder="example@email.com">
+            </div>
+            
+            <!-- Password -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">
+                    Mật khẩu 
+                    {% if action == 'add' %}<span class="text-red-500">*</span>{% endif %}
+                </label>
+                <input type="password" name="password" {% if action == 'add' %}required{% endif %}
+                    class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition"
+                    placeholder="{% if action == 'edit' %}Để trống nếu không đổi{% else %}Nhập mật khẩu{% endif %}">
+                {% if action == 'edit' %}
+                <p class="text-xs text-gray-500 mt-1">Để trống nếu không muốn thay đổi mật khẩu</p>
+                {% endif %}
+            </div>
+            
+            <!-- Role -->
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Vai trò <span class="text-red-500">*</span></label>
+                <select name="role" required class="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition bg-white">
+                    <option value="user" {% if edit_user.role == 'user' or form_role == 'user' or action == 'add' and not form_role %}selected{% endif %}>
+                        User - Người dùng thường
+                    </option>
+                    <option value="admin" {% if edit_user.role == 'admin' or form_role == 'admin' %}selected{% endif %}>
+                        Admin - Quản trị viên
+                    </option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- Actions -->
+        <div class="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-end gap-3">
+            <a href="{% url 'admin_users' %}" class="px-6 py-2.5 border border-gray-200 text-gray-700 font-medium rounded-xl hover:bg-gray-100 transition">
+                Hủy
+            </a>
+            <button type="submit" class="px-6 py-2.5 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-xl transition shadow-sm">
+                {% if action == 'add' %}
+                <i class="fas fa-plus mr-2"></i> Thêm người dùng
+                {% else %}
+                <i class="fas fa-save mr-2"></i> Cập nhật
+                {% endif %}
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends 'main/base.html' %}
+
+{% block title %}Tìm kiếm: {{ query }} - MyBooks{% endblock %}
+
+{% block content %}
+<div class="bg-gray-50 min-h-[60vh]">
+  <!-- Breadcrumb -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <nav class="flex items-center gap-2 text-sm text-gray-500">
+      <a href="{% url 'home' %}" class="hover:text-primary-600 transition">Trang chủ</a>
+      <i class="fas fa-chevron-right text-xs"></i>
+      <span class="text-gray-900 font-medium">Tìm kiếm</span>
+    </nav>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+    <!-- Search Form -->
+    <div class="mb-6">
+      <form action="{% url 'search' %}" method="get" class="max-w-xl">
+        <div class="relative">
+          <i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          <input name="q" type="search" value="{{ query }}" placeholder="Tìm kiếm sách..."
+            class="w-full py-3 pl-12 pr-4 bg-white border border-gray-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition">
+        </div>
+      </form>
+    </div>
+
+    {% if query %}
+    <h1 class="text-xl font-bold text-gray-900 mb-6">
+      Kết quả tìm kiếm: "{{ query }}"
+      {% if products %}<span class="text-gray-500 font-normal text-base">({{ products|length }} sản phẩm)</span>{% endif %}
+    </h1>
+    {% endif %}
+
+    {% if products %}
+    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
+      {% for product in products %}
+      <article class="group bg-white rounded-xl border border-gray-200 overflow-hidden hover:shadow-lg hover:border-gray-300 transition-all duration-300">
+        <a href="{% url 'product' product.id %}" class="block relative aspect-[3/4] overflow-hidden bg-gray-100">
+          <img src="{{ product.image_url }}" alt="{{ product.name }}" 
+            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            onerror="this.src='https://via.placeholder.com/300x400?text=No+Image'">
+        </a>
+        <div class="p-3">
+          <a href="{% url 'product' product.id %}" class="block">
+            <h3 class="font-medium text-gray-900 text-sm line-clamp-2 group-hover:text-primary-600 transition-colors min-h-[40px]">
+              {{ product.name }}
+            </h3>
+          </a>
+          <div class="mt-2 flex items-center justify-between">
+            <div class="text-base font-bold text-primary-600">{{ product.price|floatformat:0 }}₫</div>
+            <a href="{% url 'cart' %}?add={{ product.id }}" class="w-8 h-8 bg-primary-50 hover:bg-primary-600 text-primary-600 hover:text-white rounded-lg flex items-center justify-center transition">
+              <i class="fas fa-plus text-xs"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="bg-white rounded-xl border border-gray-200 p-10 text-center max-w-md mx-auto">
+      <div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+        <i class="fas fa-search text-2xl text-gray-400"></i>
+      </div>
+      <h2 class="text-lg font-semibold text-gray-900 mb-2">
+        {% if query %}Không tìm thấy kết quả{% else %}Nhập từ khóa để tìm kiếm{% endif %}
+      </h2>
+      <p class="text-gray-500 text-sm mb-6">
+        {% if query %}Thử tìm với từ khóa khác{% else %}Tìm sách theo tên, tác giả, thể loại...{% endif %}
+      </p>
+      <a href="{% url 'home' %}" class="inline-flex items-center gap-2 px-5 py-2.5 bg-primary-600 hover:bg-primary-700 text-white text-sm font-medium rounded-lg transition">
+        <i class="fas fa-home"></i>
+        Về trang chủ
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

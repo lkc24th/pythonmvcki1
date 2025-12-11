@@ -1,0 +1,219 @@
+<!-- Category Icons Collection for MyBooks -->
+{% load static %}
+
+<!-- Template for Vietnamese Literature Category -->
+{% if icon_type == 'vietnamese' or icon_type == 'tieng-viet' or icon_type == 'van-hoc' %}
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <defs>
+    <linearGradient id="vn1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#dc2626"/>
+      <stop offset="100%" style="stop-color:#ef4444"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="90" fill="#fef2f2"/>
+  <circle cx="100" cy="100" r="75" fill="#fee2e2"/>
+  <!-- Open book -->
+  <path d="M50 80 Q100 90 100 70 Q100 90 150 80 L150 140 Q100 130 100 150 Q100 130 50 140 Z" fill="white" stroke="#dc2626" stroke-width="3"/>
+  <!-- Vietnamese text strokes -->
+  <text x="70" y="115" font-family="serif" font-size="24" fill="#dc2626" font-weight="bold">Việt</text>
+  <!-- Decorative star -->
+  <path d="M100 45 L103 55 L113 55 L105 61 L108 71 L100 65 L92 71 L95 61 L87 55 L97 55 Z" fill="#fbbf24"/>
+</svg>
+
+{% elif icon_type == 'physics' or icon_type == 'vat-ly' %}
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <defs>
+    <linearGradient id="phy1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#7c3aed"/>
+      <stop offset="100%" style="stop-color:#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="90" fill="#f5f3ff"/>
+  <circle cx="100" cy="100" r="75" fill="#ede9fe"/>
+  <!-- Atom -->
+  <circle cx="100" cy="100" r="12" fill="#7c3aed"/>
+  <!-- Electron orbits -->
+  <ellipse cx="100" cy="100" rx="50" ry="20" fill="none" stroke="#7c3aed" stroke-width="3" transform="rotate(0 100 100)"/>
+  <ellipse cx="100" cy="100" rx="50" ry="20" fill="none" stroke="#8b5cf6" stroke-width="3" transform="rotate(60 100 100)"/>
+  <ellipse cx="100" cy="100" rx="50" ry="20" fill="none" stroke="#a78bfa" stroke-width="3" transform="rotate(-60 100 100)"/>
+  <!-- Electrons -->
+  <circle cx="150" cy="100" r="6" fill="#7c3aed"/>
+  <circle cx="75" cy="57" r="6" fill="#8b5cf6"/>
+  <circle cx="75" cy="143" r="6" fill="#a78bfa"/>
+</svg>
+
+{% elif icon_type == 'science' or icon_type == 'khoa-hoc' %}
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <defs>
+    <linearGradient id="sci1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0891b2"/>
+      <stop offset="100%" style="stop-color:#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="90" fill="#ecfeff"/>
+  <circle cx="100" cy="100" r="75" fill="#cffafe"/>
+  <!-- Flask -->
+  <path d="M85 50 L85 90 L55 150 Q50 160 60 165 L140 165 Q150 160 145 150 L115 90 L115 50 Z" fill="white" stroke="#0891b2" stroke-width="3"/>
+  <!-- Flask neck -->
+  <rect x="82" y="40" width="36" height="15" rx="3" fill="white" stroke="#0891b2" stroke-width="3"/>
+  <!-- Liquid -->
+  <path d="M65 140 Q100 130 135 140 L140 155 Q100 145 60 155 Z" fill="#22d3ee" opacity="0.7"/>
+  <!-- Bubbles -->
+  <circle cx="85" cy="130" r="5" fill="#22d3ee"/>
+  <circle cx="110" cy="125" r="4" fill="#22d3ee"/>
+  <circle cx="95" cy="115" r="3" fill="#22d3ee"/>
+</svg>
+
+{% elif icon_type == 'computer' or icon_type == 'tin-hoc' or icon_type == 'it' %}
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <defs>
+    <linearGradient id="comp1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#059669"/>
+      <stop offset="100%" style="stop-color:#10b981"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="90" fill="#ecfdf5"/>
+  <circle cx="100" cy="100" r="75" fill="#d1fae5"/>
+  <!-- Monitor -->
+  <rect x="45" y="45" width="110" height="80" rx="8" fill="white" stroke="#059669" stroke-width="3"/>
+  <!-- Screen -->
+  <rect x="52" y="52" width="96" height="60" rx="4" fill="#059669"/>
+  <!-- Code lines -->
+  <rect x="60" y="60" width="40" height="4" rx="2" fill="#10b981"/>
+  <rect x="60" y="70" width="60" height="4" rx="2" fill="#34d399"/>
+  <rect x="60" y="80" width="30" height="4" rx="2" fill="#10b981"/>
+  <rect x="60" y="90" width="50" height="4" rx="2" fill="#6ee7b7"/>
+  <!-- Stand -->
+  <rect x="90" y="125" width="20" height="15" fill="white" stroke="#059669" stroke-width="3"/>
+  <rect x="70" y="140" width="60" height="8" rx="4" fill="white" stroke="#059669" stroke-width="3"/>
+  <!-- Binary -->
+  <text x="120" y="75" font-family="monospace" font-size="10" fill="#6ee7b7">01</text>
+  <text x="120" y="90" font-family="monospace" font-size="10" fill="#6ee7b7">10</text>
+</svg>
+
+{% elif icon_type == 'math' or icon_type == 'toan' %}
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <defs>
+    <linearGradient id="math1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ea580c"/>
+      <stop offset="100%" style="stop-color:#f97316"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="90" fill="#fff7ed"/>
+  <circle cx="100" cy="100" r="75" fill="#ffedd5"/>
+  <!-- Calculator body -->
+  <rect x="55" y="40" width="90" height="120" rx="10" fill="white" stroke="#ea580c" stroke-width="3"/>
+  <!-- Display -->
+  <rect x="65" y="50" width="70" height="25" rx="4" fill="#fef3c7"/>
+  <text x="120" y="68" font-family="monospace" font-size="14" fill="#ea580c" text-anchor="end">π×r²</text>
+  <!-- Buttons -->
+  <rect x="65" y="85" width="15" height="15" rx="3" fill="#ea580c"/>
+  <rect x="85" y="85" width="15" height="15" rx="3" fill="#f97316"/>
+  <rect x="105" y="85" width="15" height="15" rx="3" fill="#fb923c"/>
+  <rect x="65" y="105" width="15" height="15" rx="3" fill="#f97316"/>
+  <rect x="85" y="105" width="15" height="15" rx="3" fill="#ea580c"/>
+  <rect x="105" y="105" width="15" height="15" rx="3" fill="#f97316"/>
+  <rect x="65" y="125" width="15" height="15" rx="3" fill="#fb923c"/>
+  <rect x="85" y="125" width="15" height="15" rx="3" fill="#f97316"/>
+  <rect x="105" y="125" width="15" height="15" rx="3" fill="#ea580c"/>
+  <rect x="125" y="85" width="15" height="55" rx="3" fill="#dc2626"/>
+  <!-- Symbols -->
+  <text x="72" y="95" font-size="10" fill="white" font-weight="bold">+</text>
+  <text x="92" y="95" font-size="10" fill="white" font-weight="bold">−</text>
+  <text x="112" y="95" font-size="10" fill="white" font-weight="bold">×</text>
+  <text x="132" y="115" font-size="10" fill="white" font-weight="bold">=</text>
+</svg>
+
+{% elif icon_type == 'english' or icon_type == 'tieng-anh' %}
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <defs>
+    <linearGradient id="eng1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#2563eb"/>
+      <stop offset="100%" style="stop-color:#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="90" fill="#eff6ff"/>
+  <circle cx="100" cy="100" r="75" fill="#dbeafe"/>
+  <!-- Globe -->
+  <circle cx="100" cy="100" r="50" fill="white" stroke="#2563eb" stroke-width="3"/>
+  <ellipse cx="100" cy="100" rx="50" ry="20" fill="none" stroke="#3b82f6" stroke-width="2"/>
+  <ellipse cx="100" cy="100" rx="20" ry="50" fill="none" stroke="#3b82f6" stroke-width="2"/>
+  <line x1="50" y1="100" x2="150" y2="100" stroke="#3b82f6" stroke-width="2"/>
+  <line x1="100" y1="50" x2="100" y2="150" stroke="#3b82f6" stroke-width="2"/>
+  <!-- ABC -->
+  <text x="100" y="180" font-family="serif" font-size="20" fill="#2563eb" font-weight="bold" text-anchor="middle">ABC</text>
+</svg>
+
+{% elif icon_type == 'history' or icon_type == 'lich-su' %}
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <defs>
+    <linearGradient id="hist1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#b45309"/>
+      <stop offset="100%" style="stop-color:#d97706"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="90" fill="#fefce8"/>
+  <circle cx="100" cy="100" r="75" fill="#fef9c3"/>
+  <!-- Scroll -->
+  <path d="M55 60 L55 160 Q55 170 65 170 L135 170 Q145 170 145 160 L145 60 Q145 50 135 50 L65 50 Q55 50 55 60" fill="white" stroke="#b45309" stroke-width="3"/>
+  <!-- Scroll rolls -->
+  <ellipse cx="55" cy="60" rx="8" ry="15" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+  <ellipse cx="55" cy="160" rx="8" ry="15" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
+  <!-- Text lines -->
+  <line x1="70" y1="80" x2="130" y2="80" stroke="#d97706" stroke-width="2"/>
+  <line x1="70" y1="100" x2="130" y2="100" stroke="#d97706" stroke-width="2"/>
+  <line x1="70" y1="120" x2="130" y2="120" stroke="#d97706" stroke-width="2"/>
+  <line x1="70" y1="140" x2="110" y2="140" stroke="#d97706" stroke-width="2"/>
+  <!-- Quill -->
+  <path d="M150 45 Q165 55 160 75 L145 60 Z" fill="#b45309"/>
+</svg>
+
+{% elif icon_type == 'geography' or icon_type == 'dia-ly' %}
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <defs>
+    <linearGradient id="geo1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#15803d"/>
+      <stop offset="100%" style="stop-color:#22c55e"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="90" fill="#f0fdf4"/>
+  <circle cx="100" cy="100" r="75" fill="#dcfce7"/>
+  <!-- Earth -->
+  <circle cx="100" cy="100" r="50" fill="#3b82f6"/>
+  <!-- Continents -->
+  <path d="M80 70 Q90 65 105 70 Q115 80 110 95 Q100 100 85 95 Q75 85 80 70" fill="#22c55e"/>
+  <path d="M115 85 Q125 80 135 90 Q140 100 130 110 Q120 105 115 85" fill="#22c55e"/>
+  <path d="M70 105 Q80 100 90 110 Q85 125 70 120 Q65 110 70 105" fill="#22c55e"/>
+  <path d="M105 115 Q115 110 125 120 Q120 135 105 130 Q100 120 105 115" fill="#22c55e"/>
+  <!-- Map pin -->
+  <path d="M100 55 Q115 55 115 70 Q115 80 100 95 Q85 80 85 70 Q85 55 100 55" fill="#dc2626"/>
+  <circle cx="100" cy="68" r="6" fill="white"/>
+</svg>
+
+{% else %}
+<!-- Default book icon -->
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+  <defs>
+    <linearGradient id="def1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#16a34a"/>
+      <stop offset="100%" style="stop-color:#22c55e"/>
+    </linearGradient>
+  </defs>
+  <circle cx="100" cy="100" r="90" fill="#f0fdf4"/>
+  <circle cx="100" cy="100" r="75" fill="#dcfce7"/>
+  <!-- Book -->
+  <path d="M45 60 Q100 75 100 55 Q100 75 155 60 L155 150 Q100 135 100 155 Q100 135 45 150 Z" fill="white" stroke="#16a34a" stroke-width="3"/>
+  <!-- Book spine -->
+  <line x1="100" y1="55" x2="100" y2="155" stroke="#16a34a" stroke-width="2"/>
+  <!-- Page lines left -->
+  <line x1="55" y1="85" x2="90" y2="90" stroke="#bbf7d0" stroke-width="2"/>
+  <line x1="55" y1="100" x2="90" y2="105" stroke="#bbf7d0" stroke-width="2"/>
+  <line x1="55" y1="115" x2="90" y2="120" stroke="#bbf7d0" stroke-width="2"/>
+  <!-- Page lines right -->
+  <line x1="110" y1="90" x2="145" y2="85" stroke="#bbf7d0" stroke-width="2"/>
+  <line x1="110" y1="105" x2="145" y2="100" stroke="#bbf7d0" stroke-width="2"/>
+  <line x1="110" y1="120" x2="145" y2="115" stroke="#bbf7d0" stroke-width="2"/>
+  <!-- Stars -->
+  <path d="M100 35 L103 43 L111 43 L105 48 L107 56 L100 51 L93 56 L95 48 L89 43 L97 43 Z" fill="#fbbf24"/>
+</svg>
+{% endif %}
